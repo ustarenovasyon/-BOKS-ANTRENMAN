@@ -44,8 +44,8 @@ jobs:
           KEYSTORE="$RUNNER_TEMP/box-antrenman-one-time.jks"
           STORE_PASS="$(openssl rand -hex 24)"
           KEY_PASS="$(openssl rand -hex 24)"
-          keytool -genkeypair -v -keystore "$KEYSTORE" -storepass "$STORE_PASS" -keypass "$KEY_PASS" -alias box-antrenman -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Box Antrenman Temporary Install,O=Local Build,C=TR"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$KEYSTORE" --ks-key-alias box-antrenman --ks-pass "pass:$STORE_PASS" --key-pass "pass:$KEY_PASS" --out android-delivery/BOX-ANTRENMAN-1.0.0.apk "$APK"
+          keytool -genkeypair -v -storetype JKS -keystore "$KEYSTORE" -storepass "$STORE_PASS" -keypass "$KEY_PASS" -alias box-antrenman -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Box Antrenman Temporary Install,O=Local Build,C=TR"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$KEYSTORE" --ks-type JKS --ks-key-alias box-antrenman --ks-pass "pass:$STORE_PASS" --key-pass "pass:$KEY_PASS" --out android-delivery/BOX-ANTRENMAN-1.0.0.apk "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose android-delivery/BOX-ANTRENMAN-1.0.0.apk
           sha256sum android-delivery/BOX-ANTRENMAN-1.0.0.apk > android-delivery/SHA256SUMS
           echo "APK_SIGNING=one-time-temporary-key; future updates may require uninstall/reinstall" > android-delivery/INSTALL-NOTE.txt

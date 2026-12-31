@@ -745,3 +745,12 @@ a:hover { color: #c5e2ff; }
 .ring-app-shell main > div:not(.ring-home) select,
 .ring-app-shell main > div:not(.ring-home) textarea { border-color:#2a3b59; border-radius:10px; background:#0b1423; }
 @media(min-width:640px) { .ring-app-shell > main { padding-top:28px; } }
+
+.ring-hero-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 28%; opacity:.84; filter:saturate(.78) contrast(1.08); }
+.ring-hero-art:after { position:absolute; inset:0; z-index:2; content:""; background:linear-gradient(90deg,#080f1c 0%,rgba(8,15,28,.65) 35%,rgba(8,15,28,.12) 100%),linear-gradient(0deg,rgba(8,13,24,.85),transparent 58%); }
+.ring-hero-orbit,.ring-hero-silhouette { z-index:3; }
+.ring-app-shell main > div:not(.ring-home) .tabular-nums { font-family:"SFMono-Regular",Consolas,monospace; letter-spacing:-1px; }
+.ring-app-shell main > div:not(.ring-home) progress { height:7px; }
+.ring-app-shell main > div:not(.ring-home) details { padding-top:9px; border-top:1px solid #263750; }
+.ring-app-shell main > div:not(.ring-home) summary { color:#9bcfff; }
+.ring-app-shell main > div:not(.ring-home) a:not([class]) { color:#78bcff; }

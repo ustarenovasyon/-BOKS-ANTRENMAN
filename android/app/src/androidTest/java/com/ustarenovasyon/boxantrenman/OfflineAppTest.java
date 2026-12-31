@@ -43,7 +43,7 @@ public class OfflineAppTest {
     }
     @Test public void offlineProgramTimerNativeBackupAndRestore() throws Exception {
         contains("RINGPULSE");nativeClick("a","Programlar");nativeClick("a","Yeni program oluştur");assertEquals("true",js("typeof window.BoxAndroid.postMessage==='function'"));
-        nativeClick("a","Yeni program oluştur");click("button","Sadece Boks");contains("Program Süresi");click("button","1 Ay");click("button","1");click("button","Pazartesi");click("button","Başlangıç");click("button","Sol Gard (Orthodox)");click("button","Program Oluştur");contains("Program Önizleme");click("button","Programı Gözden Geçir");click("button","Onayla ve Programı Başlat");click("button","Onayla ve Başlat");contains("Aktif");
+        click("button","Sadece Boks");contains("Program Süresi");click("button","1 Ay");click("button","1");click("button","Pazartesi");click("button","Başlangıç");click("button","Sol Gard (Orthodox)");click("button","Program Oluştur");contains("Program Önizleme");click("button","Programı Gözden Geçir");click("button","Onayla ve Programı Başlat");click("button","Onayla ve Başlat");contains("Aktif");
         nativeClick("button","DOCX olarak indir");
         UiDevice docxDevice=UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
         UiObject2 docxSave=docxDevice.wait(Until.findObject(By.text(Pattern.compile("(?i)save|kaydet"))),10000);

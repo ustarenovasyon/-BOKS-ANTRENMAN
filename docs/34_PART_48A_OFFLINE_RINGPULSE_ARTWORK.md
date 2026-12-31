@@ -8,5 +8,6 @@
 
 ## Web preview deployment
 
+- Preview deployment trigger verification update.
 - GitHub Pages deployment is handled by `.github/workflows/pages.yml`.
 - The workflow builds the Vite app and publishes the generated `dist` directory.

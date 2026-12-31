@@ -20,8 +20,8 @@ Repository'den gerçek completed/partial/skipped kayıtları, planlanan/yapılan
 
 Ses/titreşim/tema, JSON export/import, kurtarma noktası ve çift adımlı sıfırlama çalışır. Sıfırlama yerel kurtarma noktasını koruduğunu açıkça belirtir. İçe aktarma atomiktir; geçersiz dosya mevcut veriyi değiştirmez. Production service worker ilk online açılışta shell/assets'i cache eder. Ayrıntı: `28_PART_44_HISTORY_SETTINGS_BACKUP.md`.
 
+## Program DOCX dışa aktarımı — PART 50
+
+Programlarım listesindeki her program kartından **DOCX olarak indir** seçeneği sunulur; aynı işlem Program Önizleme sayfasındaki ProgramActions alanında da bulunur. Belge, kayıtlı programın bütün günlerini ay/hafta/tarih ve ordinal sırasıyla listeler. Her günün blok sırası, round ve kombinasyonları, savunma/kontra, footwork, kuvvet set/tekrar/süre, set arası dinlenme ve toplam süre dahil edilir. Export, preview fingerprint/integrity kontrolünden geçmeyen programı dışarı vermez; generator çağırmaz ve IndexedDB'ye yazmaz. DOCX tamamen tarayıcıda/offline oluşturulur, yeni runtime bağımlılığı yoktur. Ayrıntı ve regression: `36_PART_50_PROGRAM_DOCX_EXPORT.md`.
+
 390 × 844 Chromium testleri gerçek IndexedDB üzerinde oluşturma/onay/workout/reload/history/backup/migration/offline akışlarını çalıştırır. Hareket medyası, pivot veya fiziksel skor eklenmemiştir.
-
-## PART46 yönetim akışları
-
-Programlarım ve Önizleme düzenle/kopyala/duraklat/devam/arşiv/çöp kutusu sağlar. Oluşturma ekranı edit/copy modunda kaynak version'ın gerçek tercihlerini yükler. Ana Sayfa ve Workout doğru program ID'sini taşır; duruş görünür. History program filtresi, özgün version görüntüsü, not silme ve geri alınabilir kayıt silme içerir. Settings program yönetimine bağlantı sağlar. Detay ve testler: `31_PART_46_PROGRAM_MANAGEMENT.md`.

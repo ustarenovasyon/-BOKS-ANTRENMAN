@@ -16,6 +16,7 @@ import {
 import { LABELS } from '@/features/programCreate/programPreferences';
 import { programTitle } from './programManagementService';
 import { TRAINING_OBJECTIVE_INSTRUCTIONS } from '@/features/boxing/instructions/trainingObjectiveInstructions';
+import { saveDocxFile } from '@/lib/platform/androidBridge';
 
 const MOVE_NAMES = new Map(BOXING_MOVES.map((move) => [move.id, move.canonicalName]));
 const EXERCISE_NAMES = new Map(STRENGTH_EXERCISES.map((exercise) => [exercise.id, exercise.displayName]));
@@ -207,15 +208,8 @@ export async function exportProgramDocx(program) {
     ['word/styles.xml', stylesXml],
     ['word/document.xml', buildDocumentXml(result.viewModel, result.blocksByDay)],
   ];
-  const blob = new Blob([createZip(files)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = safeFileName(programTitle(result.viewModel.program));
-  anchor.style.display = 'none';
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 30000);
-  return { fileName: anchor.download, trainingDays: result.viewModel.summary.totalSessions };
+  const bytes = createZip(files);
+  const fileName = safeFileName(programTitle(result.viewModel.program));
+  await saveDocxFile(bytes, fileName);
+  return { fileName, trainingDays: result.viewModel.summary.totalSessions };
 }

@@ -754,3 +754,67 @@ a:hover { color: #c5e2ff; }
 .ring-app-shell main > div:not(.ring-home) details { padding-top:9px; border-top:1px solid #263750; }
 .ring-app-shell main > div:not(.ring-home) summary { color:#9bcfff; }
 .ring-app-shell main > div:not(.ring-home) a:not([class]) { color:#78bcff; }
+
+/* RingPulse reference-screen adaptation — component-level styling for all seven supplied screens. */
+.ring-screen { color:#e8f0fc; }
+.ring-screen > header:first-child { margin-bottom:4px; }
+.ring-screen > header:first-child h1,
+.ring-screen > div:first-child h1 { color:#f5f8ff; font-size:25px; font-weight:850; letter-spacing:-.7px; }
+.ring-screen > header:first-child p,
+.ring-screen > div:first-child p { color:#91a4bf; }
+.ring-screen .text-muted-foreground { color:#91a4bf !important; }
+.ring-screen .border-border { border-color:#283a57 !important; }
+.ring-screen .bg-muted,.ring-screen .bg-muted\/40,.ring-screen .bg-muted\/30 { background:#121e31 !important; }
+.ring-screen .text-foreground { color:#e8f0fc !important; }
+.ring-screen .bg-background { background:#0b1423 !important; }
+.ring-screen button:not(.ring-bottom-nav button) { transition:background .12s ease,border-color .12s ease,transform .12s ease; }
+.ring-screen button[aria-pressed="true"] { border-color:#168cff !important; color:#fff !important; background:linear-gradient(135deg,#075ec2,#087dff) !important; box-shadow:0 0 14px rgba(10,132,255,.18); }
+.ring-screen button[aria-pressed="false"] { border-color:#30415d !important; color:#aebed3 !important; background:#111c2e !important; }
+.ring-screen .rounded-xl.border,.ring-screen .rounded-2xl.border,.ring-screen .rounded-lg.border { border-color:#293b58 !important; border-radius:15px !important; background:linear-gradient(145deg,#121e31,#0c1524) !important; }
+.ring-screen progress { width:100%; height:7px; overflow:hidden; border:0; border-radius:99px; background:#24344d; accent-color:#0a84ff; }
+.ring-screen progress::-webkit-progress-bar { border-radius:99px; background:#24344d; }
+.ring-screen progress::-webkit-progress-value { border-radius:99px; background:linear-gradient(90deg,#0066d6,#29a0ff); }
+.ring-screen input:not([type=checkbox]):not([type=radio]):not([type=file]),.ring-screen select,.ring-screen textarea { min-height:43px; padding:10px 12px; border:1px solid #30415d !important; border-radius:10px !important; color:#eef5ff !important; background:#0a1423 !important; outline:none; }
+.ring-screen input:focus,.ring-screen select:focus,.ring-screen textarea:focus { border-color:#168cff !important; box-shadow:0 0 0 3px rgba(10,132,255,.13); }
+.ring-screen label { color:#bdcbe0; font-size:12px; font-weight:650; }
+.ring-screen .ring-primary-action,.ring-screen button.bg-primary { background:linear-gradient(105deg,#005acb,#087dff 62%,#1598ff) !important; color:white !important; }
+.ring-workout > p:first-of-type { color:#d7e6fa; font-size:13px; font-weight:700; }
+.ring-workout > div.rounded-2xl { position:relative; overflow:hidden; padding:23px 18px !important; border-color:#2464a5 !important; background:radial-gradient(ellipse at 50% 0%,rgba(0,119,255,.2),transparent 58%),linear-gradient(145deg,#121f34,#080f1c) !important; }
+.ring-workout > div.rounded-2xl > p.tabular-nums { margin:13px 0; color:#f5f9ff; font-family:"SFMono-Regular",Consolas,monospace; font-size:clamp(58px,17vw,76px); font-weight:800; letter-spacing:-4px; text-shadow:0 0 24px rgba(10,132,255,.22); }
+.ring-workout > div.rounded-2xl > p:first-child { color:#66b7ff; font-size:11px; font-weight:800; letter-spacing:1.5px; }
+.ring-workout > div.rounded-2xl > p:nth-child(2) { color:#9bb0cc; font-size:11px; }
+.ring-workout > div.rounded-xl { padding:17px !important; border-color:#2a3c59 !important; background:linear-gradient(145deg,#142139,#0d1728) !important; }
+.ring-workout > button { min-height:50px; border-radius:999px; font-weight:800; }
+.ring-workout > button:first-of-type { box-shadow:0 7px 22px rgba(0,105,230,.24); }
+.ring-programs > a:first-of-type { min-height:48px; border-radius:999px; font-weight:800; }
+.ring-programs > label { display:block; padding:12px; border:1px solid #263852; border-radius:13px; background:#111c2e; }
+.ring-programs article { position:relative; overflow:hidden; padding:17px !important; }
+.ring-programs article h2 { color:#f2f7ff; font-size:16px; font-weight:800; }
+.ring-programs article > div:first-child > span { padding:4px 8px; border-radius:99px; color:#7dc2ff; background:rgba(10,132,255,.13); font-size:9px; font-weight:800; }
+.ring-programs article > a { min-height:39px; border-radius:10px; border-color:#31527a !important; color:#9bcfff !important; }
+.ring-program-create > p:first-of-type { padding:12px 14px; border:1px solid #273a56; border-radius:12px; background:#111c2e; font-size:11px; line-height:1.6; }
+.ring-program-create > div.space-y-2,.ring-program-create > div.space-y-3 { padding:15px; border:1px solid #293b58; border-radius:14px; background:linear-gradient(145deg,#121e31,#0c1524); }
+.ring-program-create h2 { padding-top:8px; color:#65b5ff; font-size:12px; font-weight:850; letter-spacing:1px; text-transform:uppercase; }
+.ring-program-create button { border-radius:10px; }
+.ring-program-create .ring-primary-action,.ring-program-create button.w-full { min-height:46px; }
+.ring-program-create .ring-primary-action { border-radius:999px; }
+.ring-program-preview > h2 { margin:0; padding:18px; border:1px solid #2c4c70; border-radius:15px; color:#f5f9ff; background:radial-gradient(ellipse at 90% 0%,rgba(0,117,255,.18),transparent 55%),#101b2d; font-size:20px; font-weight:850; }
+.ring-program-preview > div.rounded-lg.border { overflow:hidden; padding:16px !important; }
+.ring-program-preview > div.rounded-lg.border > div:first-child { padding-bottom:12px; border-bottom:1px solid #2b3d58; }
+.ring-program-preview > div.rounded-lg.border > div:not(:first-child) { padding:7px 0; }
+.ring-program-preview > div.space-y-2 > div { margin-bottom:10px; overflow:hidden; border:1px solid #2a3d5b; border-radius:14px; background:#101a2b; }
+.ring-program-preview > div.space-y-2 > div > button { min-height:52px; padding:0 15px; background:#14223a !important; }
+.ring-history > div.grid { gap:8px; }
+.ring-history > div.grid > div { padding:14px 8px; border:1px solid #2b3d59; border-radius:13px; background:linear-gradient(145deg,#142139,#0c1524); }
+.ring-history > div.grid > div p:first-child { color:#60b2ff; font-family:"SFMono-Regular",Consolas,monospace; font-size:28px; font-weight:850; }
+.ring-history > div.rounded-lg.border { padding:15px !important; }
+.ring-history article { padding:16px !important; border-color:#293b58 !important; border-radius:14px !important; background:linear-gradient(145deg,#121e31,#0c1524) !important; }
+.ring-history article h2 { color:#f2f7ff; font-size:15px; font-weight:800; }
+.ring-history article details { margin-top:10px; padding:9px 0; border-top:1px solid #2b3d58; }
+.ring-settings > section { padding:17px !important; border-color:#293b58 !important; border-radius:15px !important; background:linear-gradient(145deg,#121e31,#0c1524) !important; }
+.ring-settings > section h2 { padding-bottom:10px; border-bottom:1px solid #2a3b57; color:#f2f7ff; font-size:14px; font-weight:850; }
+.ring-settings > section label { min-height:43px; }
+.ring-settings > section input[type=checkbox] { width:19px; height:19px; accent-color:#0a84ff; }
+.ring-settings > section button { border-radius:11px; }
+.ring-settings > section.border-destructive\/30 { border-color:rgba(248,90,90,.4) !important; }
+@media(max-width:380px) { .ring-brand-name { font-size:24px; } .ring-brand-header p { font-size:7px; letter-spacing:.6px; } .ring-action-grid a { font-size:8px; } .ring-program-create .flex.flex-wrap { gap:6px; } }

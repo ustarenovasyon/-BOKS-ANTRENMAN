@@ -630,3 +630,15 @@ a {
 .dark .text-muted-foreground { color:#94a3b8; }
 .dark .ringpulse-settings-link { border-color:rgba(96,135,190,.28); background:#101a2c; }
 @media (min-width:640px) { .dark nav.fixed.bottom-0.inset-x-0 { bottom:0; } }
+
+/* Local RingPulse arena artwork. */
+.ringpulse-hero { position:relative; min-height:178px; overflow:hidden; isolation:isolate; border:1px solid rgba(96,165,250,.32); border-radius:22px; background:#071326; box-shadow:0 16px 36px -22px rgba(0,102,214,.7); }
+.ringpulse-hero > img { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:center 42%; }
+.ringpulse-hero-shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(3,9,20,.96) 0%,rgba(3,9,20,.75) 45%,rgba(3,9,20,.12) 100%),linear-gradient(0deg,rgba(3,9,20,.45),transparent 60%); }
+.ringpulse-hero-copy { position:relative; display:flex; min-height:178px; max-width:72%; flex-direction:column; justify-content:end; gap:6px; padding:18px; }
+.ringpulse-hero-copy > span { color:#79baff; font-size:9px; font-weight:800; letter-spacing:.16em; }
+.ringpulse-hero-copy h2 { margin:0; color:#f8fbff; font-size:clamp(22px,6vw,30px); line-height:1; letter-spacing:-.02em; }
+.ringpulse-hero-copy p { margin:0; color:#c6d8ee; font-size:12px; }
+.ringpulse-hero-compact,.ringpulse-hero-compact .ringpulse-hero-copy { min-height:116px; }
+.ringpulse-hero-compact .ringpulse-hero-copy { padding:13px 16px; }
+@media(max-width:360px) { .ringpulse-hero-copy { max-width:84%; padding:14px; } }

@@ -16,7 +16,7 @@ T.zip içindeki `ringpulse_boks_design_system.md` ve ekran HTML örnekleri refer
 
 ## Offline-first and architecture constraints
 
-The HTML mockups reference externally hosted image URLs and Tailwind CDN. These are not imported into production because the app must render offline and must not depend on remote assets or runtime CDN scripts. The redesign uses local CSS, existing React/Lucide dependencies and system font fallbacks. No backend, login, external image request, or new runtime dependency is introduced.
+The HTML mockups reference externally hosted image URLs and Tailwind CDN. These are not imported into production because the app must render offline and must not depend on remote assets or runtime CDN scripts. The redesign uses local CSS, existing React/Lucide dependencies, system font fallbacks, and a repository-owned SVG boxing illustration at `public/images/ringpulse-boxing-arena.svg`. `RingPulseHero` uses a same-origin local asset path on the home, programs, workout, and preview screens. No backend, login, external image request, or new runtime dependency is introduced.
 
 No changes are made to program generation, generation policy, boxing curriculum, IndexedDB repositories, workout state machine, history semantics, backup/import, or Android bridge.
 

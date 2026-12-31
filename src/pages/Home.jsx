@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {Button} from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
+import RingPulseHero from '@/components/RingPulseHero';
 import EmptyState from '@/components/EmptyState';
 import {loadTrainingOverview} from '@/features/workout/workoutService';
 import {programTitle} from '@/features/programManagement/programManagementService';

@@ -123,3 +123,7 @@ PART32–36 bölümlerindeki dormant/synthetic ifadeleri o tarihteki durumdur. G
 ## PART46 — Yerel PASS / LOCK: Program düzenleme ve yönetim
 
 Mevcut programı silmeden yeni/kopya program, aktif duruş ve tercih düzenleme, immutable eski version/history, uyumlu yarım kalan süreyi taşıma, doğru çoklu program hedefi, pause/archive/geri alınabilir çöp kutusu ve History yönetimi. 12/12 gerçek browser testi, tüm regression/typecheck/lint/build PASS. Final GitHub CI/Pages release kapısı ayrıca izlenir. Karar ve exact changed files: `31_PART_46_PROGRAM_MANAGEMENT.md`.
+
+## PART50 — DOCX program dışa aktarımı
+
+Programlarım ve Program Önizleme ekranlarından, preview integrity/fingerprint doğrulaması geçen programın bütün günleri ve tüm antrenman blokları Word DOCX olarak offline indirilir. Generator/IndexedDB verisi değişmez. Gerçek browser indirme ve tüm gün coverage testi eklendi; release gate CI sonucu doğrulanmadan PASS/LOCK verilmez. Karar ve exact changed files: `36_PART_50_PROGRAM_DOCX_EXPORT.md`.

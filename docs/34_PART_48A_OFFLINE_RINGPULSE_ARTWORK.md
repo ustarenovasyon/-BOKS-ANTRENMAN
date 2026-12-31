@@ -5,3 +5,8 @@
 - No remote image, CDN, webfont, API, or runtime network dependency is introduced.
 - The illustration is decorative and does not imply physical performance measurement.
 - Existing IndexedDB, workout state machine, program generation, curriculum, and user data are unchanged.
+
+## Web preview deployment
+
+- GitHub Pages deployment is handled by `.github/workflows/pages.yml`.
+- The workflow builds the Vite app and publishes the generated `dist` directory.

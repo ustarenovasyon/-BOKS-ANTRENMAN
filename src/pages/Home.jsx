@@ -4,6 +4,7 @@ import {Settings,ArrowRight,Play,CalendarDays,BarChart3,Activity,ChevronRight} f
 import EmptyState from '@/components/EmptyState';
 import {loadTrainingOverview} from '@/features/workout/workoutService';
 import {programTitle} from '@/features/programManagement/programManagementService';
+import {LABELS} from '@/features/programCreate/programPreferences';
 
 export default function Home() {
   const [overview,setOverview]=useState(null),[error,setError]=useState('');
@@ -23,9 +24,9 @@ export default function Home() {
     {error&&<p role="alert" className="text-destructive">{error}</p>}
     {!overview&&!error&&<p className="text-sm text-muted-foreground">Programlar yükleniyor…</p>}
     {activePlan&&<section className="ring-active-program">
-      <div className="ring-card-topline"><span className="ring-live-dot"/> AKTİF PROGRAM <span className="ring-frequency">HAFTADA {activePlan.program.trainingDaysPerWeek??'—'} GÜN</span></div>
+      <div className="ring-card-topline"><span className="ring-live-dot"/> AKTİF PROGRAM <span className="ring-frequency">HAFTADA {activePlan.program.daysPerWeek??'—'} GÜN</span></div>
       <h1>{programTitle(activePlan.program)}</h1>
-      <p className="ring-program-subtitle">{activePlan.program.programMode==='boxing'?'Boks':activePlan.program.programMode==='strength'?'Kuvvet':'Boks + Kuvvet'} · {activePlan.program.durationMonths} ay</p>
+      <p className="ring-program-subtitle">{LABELS.programMode[activePlan.program.programMode]} · {activePlan.program.durationMonths} ay</p>
       <div className="ring-progress-row"><Activity size={16}/><span>{activePlan.done} / {activePlan.days.length} seans</span><strong>{activePlan.days.length?Math.round(activePlan.done/activePlan.days.length*100):0}%</strong></div>
       <progress value={activePlan.done} max={Math.max(1,activePlan.days.length)} aria-label="Program ilerlemesi"/>
       <Link to={`/workout?program=${activePlan.program.id}`} className="ring-primary-action"><Play size={17} fill="currentColor"/> Antrenmana git <ArrowRight size={17}/></Link>
@@ -39,7 +40,7 @@ export default function Home() {
     {overview?.programs.length>0&&!overview.plans.length&&<p className="ring-notice">Programın hazır. Başlamak için Programlarım ekranındaki kontrol ve onay adımlarını tamamla.</p>}
     {!!otherPrograms.length&&<section className="ring-other-programs">
       <div className="ring-section-heading"><h2>Diğer Programlarım</h2><Link to="/programs">Tümünü gör <ArrowRight size={15}/></Link></div>
-      {otherPrograms.slice(0,3).map(program=><Link key={program.id} to={`/program-preview/${program.id}`} className="ring-mini-program"><div><strong>{programTitle(program)}</strong><span>{program.durationMonths} ay · {program.programMode==='strength'?'Sadece Kuvvet':program.programMode==='boxing'?'Sadece Boks':'Boks + Kuvvet'}</span></div><ChevronRight size={19}/></Link>)}
+      {otherPrograms.slice(0,3).map(program=><Link key={program.id} to={`/program-preview/${program.id}`} className="ring-mini-program"><div><strong>{programTitle(program)}</strong><span>{program.durationMonths} ay · {LABELS.programMode[program.programMode]}</span></div><ChevronRight size={19}/></Link>)}
     </section>}
     <Link to="/program-create" className="ring-secondary-action">＋ Yeni program oluştur</Link>
   </div>;

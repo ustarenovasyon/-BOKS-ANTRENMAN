@@ -818,3 +818,8 @@ a:hover { color: #c5e2ff; }
 .ring-settings > section button { border-radius:11px; }
 .ring-settings > section.border-destructive\/30 { border-color:rgba(248,90,90,.4) !important; }
 @media(max-width:380px) { .ring-brand-name { font-size:24px; } .ring-brand-header p { font-size:7px; letter-spacing:.6px; } .ring-action-grid a { font-size:8px; } .ring-program-create .flex.flex-wrap { gap:6px; } }
+
+/* The RingPulse reference is dark-first; retain dark canvas even outside the centered app frame. */
+html:has(.ring-app-shell),body:has(.ring-app-shell),#root:has(.ring-app-shell) { min-height:100%; background:#080d18 !important; }
+.ring-app-shell { background:#080d18 !important; color:#e8f0fc; }
+.ring-app-shell > main { background:transparent; }

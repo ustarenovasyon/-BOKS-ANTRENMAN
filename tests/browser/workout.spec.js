@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 import {createApprovedProgram} from './helpers';
 test('real IndexedDB: approval, timer, reload checkpoint, confirmation and exactly one history row',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/');await expect(page.getByText('İlk antrenman programını oluştur.')).toBeVisible();
+  await page.goto('/');await expect(page.getByRole('link',{name:'RingPulse ana sayfa'})).toBeVisible();
   const dayId=await createApprovedProgram(page);
   await page.goto(`/workout?day=${dayId}`);
   await expect(page.getByRole('button',{name:'Antrenmanı başlat'})).toBeVisible();
@@ -35,7 +35,7 @@ test('real IndexedDB: approval, timer, reload checkpoint, confirmation and exact
 });
 
 test('skipped workout commits one real skipped result',async({page})=>{
-  await page.goto('/');await expect(page.getByText('İlk antrenman programını oluştur.')).toBeVisible();
+  await page.goto('/');await expect(page.getByRole('link',{name:'RingPulse ana sayfa'})).toBeVisible();
   const dayId=await createApprovedProgram(page);await page.goto(`/workout?day=${dayId}`);
   await page.getByRole('button',{name:'Antrenmanı sonlandır',exact:true}).click();
   await page.getByRole('button',{name:'Sonlandır ve kaydet'}).click();

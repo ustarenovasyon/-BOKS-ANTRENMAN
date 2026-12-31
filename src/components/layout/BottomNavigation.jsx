@@ -11,28 +11,9 @@ const items = [
 ];
 
 export default function BottomNavigation() {
-  return (
-    <nav className="fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background">
-      <div
-        className="mx-auto max-w-md grid grid-cols-5"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-      >
-        {items.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === '/'}
-            className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] transition-colors ${
-                isActive ? 'text-foreground' : 'text-muted-foreground'
-              }`
-            }
-          >
-            <Icon className="w-5 h-5" />
-            <span>{label}</span>
-          </NavLink>
-        ))}
-      </div>
-    </nav>
-  );
+  return <nav className="ring-bottom-nav" aria-label="Ana gezinme">
+    <div>{items.map(({to,label,icon:Icon})=><NavLink key={to} to={to} end={to==='/'} className={({isActive})=>isActive?'is-active':''}>
+      <Icon aria-hidden="true"/><span>{label}</span>
+    </NavLink>)}</div>
+  </nav>;
 }

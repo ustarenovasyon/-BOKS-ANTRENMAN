@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import PageHeader from '@/components/PageHeader';
+import RingPulseHero from '@/components/RingPulseHero';
 import EmptyState from '@/components/EmptyState';
 import {Button} from '@/components/ui/button';
 import {programRepository} from '@/lib/localData/repositories';
@@ -14,7 +15,7 @@ export default function Programs() {
   const load=useCallback(async()=>{try{const list=await programRepository.list();setPrograms([...list].sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')));setError('');}catch{setError('Programlar okunamadı.');}},[]);
   useEffect(()=>{load();},[load]);
   const visible=programs?.filter(p=>(filter==='trash'?!!p.deletedAt:!p.deletedAt&&(filter==='all'||p.status===filter))&&programTitle(p).toLocaleLowerCase('tr').includes(search.toLocaleLowerCase('tr')))??[];
-  return <div className="space-y-4"><PageHeader title="Programlarım" description="Birden fazla program oluşturabilir, mevcut programlarını düzenleyebilirsin."/>
+  return <div className="space-y-4"><PageHeader title="Programlarım" description="Birden fazla program oluşturabilir, mevcut programlarını düzenleyebilirsin."/><RingPulseHero compact eyebrow="PROGRAM YÖNETİMİ" title="PLANLA. GELİŞTİR. İLERLE." description="Boks ve kuvvet programların tek yerde."/>
     <Button asChild className="w-full"><Link to="/program-create">Yeni program oluştur</Link></Button>
     <label className="block text-sm">Program ara<input className="mt-1 w-full rounded border bg-background p-2" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Program adı"/></label>
     <label className="block text-sm">Program listesi<select aria-label="Program listesi" className="mt-1 w-full rounded border bg-background p-2" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">Tüm programlar</option><option value="active">Aktif</option><option value="paused">Duraklatılmış</option><option value="archived">Arşiv</option><option value="trash">Çöp kutusu</option></select></label>

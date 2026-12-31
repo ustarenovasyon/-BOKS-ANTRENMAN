@@ -1,5 +1,3 @@
-import React from 'react';
-
 /** Local-only decorative hero artwork. No remote image or font requests. */
 export default function RingPulseHero({ compact = false, eyebrow = 'RINGPULSE TRAINING', title = 'GÜCÜNÜ RİNGE TAŞI', description = 'Boks tekniği. Kuvvet. Disiplin.' }) {
   return (

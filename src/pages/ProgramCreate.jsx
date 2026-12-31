@@ -198,7 +198,7 @@ export default function ProgramCreate() {
   const summary = buildSummary(form, { showBoxing, showStrength, isCombined });
 
   return (
-    <div className="space-y-6">
+    <div className="ring-screen ring-program-create space-y-6">
       <PageHeader title={pageTitle} description="Antrenman tercihlerini belirle." />
 
       <p className="text-sm text-muted-foreground">{editId?'Mevcut programın ve geçmiş antrenmanların korunur. Değişiklikler kontrol edildikten sonra uygulanır; aktif program aktif kalır. Yarım kalan antrenman farklılaşırsa önce sonuçlandırman istenir.':copyId?'Bu tercihlerle bağımsız yeni program oluşturulur. Kaynak programın ve geçmişin değişmez.':'Yeni program oluşturmak için mevcut programlarını silmen gerekmez.'}</p>

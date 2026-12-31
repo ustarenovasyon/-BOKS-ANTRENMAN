@@ -48,7 +48,7 @@ export default function ProgramPreview() {
 
   if (state.status === 'error') {
     return (
-      <div className="space-y-4">
+      <div className="ring-screen ring-program-preview space-y-4">
         <PageHeader title="Program Önizleme" />
         <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
           {PREVIEW_ERROR_MESSAGES[state.reason] || 'Program yüklenemedi.'}

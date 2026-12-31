@@ -10,6 +10,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
+import RingPulseHero from '@/components/RingPulseHero';
 import { loadProgramPreview } from '@/features/programPreview/programPreviewService';
 import { PREVIEW_ERROR_MESSAGES } from '@/features/programPreview/previewLabels';
 import ProgramActions from '@/features/programManagement/ProgramActions';
@@ -40,7 +41,7 @@ export default function ProgramPreview() {
   if (state.status === 'loading') {
     return (
       <div>
-        <PageHeader title="Program Önizleme" />
+        <PageHeader title="Program Önizleme" /><RingPulseHero compact eyebrow="PROGRAM DETAYI" title="HER SEANS BİR ADIM" description="Planını incele, gelişimini takip et."/>
         <p className="text-sm text-muted-foreground">Program yükleniyor...</p>
       </div>
     );

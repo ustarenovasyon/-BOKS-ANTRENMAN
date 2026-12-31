@@ -59,7 +59,7 @@ export default function Workout() {
   const {progress,blocks,day}=context,current=currentWorkoutBlock(blocks,progress.positionMs);
   const terminal=TERMINAL_WORKOUT_STATUSES.some(status=>status===progress.status);
   const strengthPhase=current.block?currentStrengthPhase(current.block,progress.positionMs-current.startMs):null;
-  return <div className="space-y-5">
+  return <div className="ring-screen ring-workout space-y-5">
     <PageHeader title={`Antrenman ${day.trainingOrdinal}`} description={formatCivilDate(day.plannedDate)}/>
     <p className="text-sm font-medium break-words">{programTitle(context.program)}</p>
     {context.version.settingsSnapshot.boxingStance&&<p className="text-sm">Duruş: {LABELS.boxingStance[context.version.settingsSnapshot.boxingStance]}</p>}

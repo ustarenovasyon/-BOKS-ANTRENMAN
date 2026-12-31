@@ -20,15 +20,18 @@ import org.json.JSONObject;
 import java.io.ByteArrayInputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import android.util.Base64;
 import java.util.Collections;
 
 public class MainActivity extends Activity {
     static final String HOST="appassets.androidplatform.net";
     static final String ORIGIN="https://"+HOST;
-    private static final int SAVE_JSON=101, OPEN_JSON=102;
+    private static final int SAVE_JSON=101, OPEN_JSON=102, SAVE_DOCX=103;
+    private static final String DOCX_MIME="application/vnd.openxmlformats-officedocument.wordprocessingml.document";
     private WebView webView;
     private ValueCallback<Uri[]> upload;
-    private String pendingJson, pendingId;
+    private String pendingJson, pendingId, pendingDocumentName;
+    private byte[] pendingDocument;
     private JavaScriptReplyProxy pendingReply;
     private long pausedAt=0;
 
@@ -71,14 +74,24 @@ public class MainActivity extends Activity {
             String id="";
             try {
                 JSONObject body=new JSONObject(message.getData());id=body.optString("id");
-                if(!"exportBackup".equals(body.optString("operation")))throw new Exception("Desteklenmeyen işlem.");
                 if(pendingReply!=null)throw new Exception("Önce açık dosya kaydını tamamla.");
-                String json=body.getString("json"),name=body.getString("filename");
-                if(!name.matches("[A-Za-z0-9._-]{1,100}\\.json")||json.length()>100*1024*1024||!"box-antrenman-backup".equals(new JSONObject(json).optString("format")))throw new Exception("Yedek dosyası geçersiz.");
-                pendingJson=json;pendingId=id;pendingReply=reply;
-                Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE,name);
-                startActivityForResult(intent,SAVE_JSON);
-            } catch(Exception e) {if(pendingReply==reply&&id.equals(pendingId)){pendingReply=null;pendingJson=null;pendingId=null;}sendReply(reply,id,false,"Yedek kaydedilemedi: "+e.getMessage());}
+                String operation=body.optString("operation");
+                if("exportBackup".equals(operation)) {
+                    String json=body.getString("json"),name=body.getString("filename");
+                    if(!name.matches("[A-Za-z0-9._-]{1,100}\\.json")||json.length()>100*1024*1024||!"box-antrenman-backup".equals(new JSONObject(json).optString("format")))throw new Exception("Yedek dosyası geçersiz.");
+                    pendingJson=json;pendingId=id;pendingReply=reply;
+                    Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE,name);
+                    startActivityForResult(intent,SAVE_JSON);
+                } else if("exportDocx".equals(operation)) {
+                    String name=body.getString("filename"),encoded=body.getString("base64");
+                    if(!name.matches("[A-Za-z0-9._-]{1,100}\\.docx")||encoded.length()>70*1024*1024)throw new Exception("Word dosyası geçersiz.");
+                    byte[] bytes=Base64.decode(encoded,Base64.DEFAULT);
+                    if(bytes.length<4||bytes.length>50*1024*1024||bytes[0]!='P'||bytes[1]!='K'||bytes[2]!=3||bytes[3]!=4)throw new Exception("Word dosyası paketi doğrulanamadı.");
+                    pendingDocument=bytes;pendingDocumentName=name;pendingId=id;pendingReply=reply;
+                    Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(DOCX_MIME).putExtra(Intent.EXTRA_TITLE,name);
+                    startActivityForResult(intent,SAVE_DOCX);
+                } else throw new Exception("Desteklenmeyen işlem.");
+            } catch(Exception e) {if(pendingReply==reply&&id.equals(pendingId)){pendingReply=null;pendingJson=null;pendingDocument=null;pendingDocumentName=null;pendingId=null;}sendReply(reply,id,false,"Yedek kaydedilemedi: "+e.getMessage());}
         });
         webView.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params) {
@@ -106,6 +119,11 @@ public class MainActivity extends Activity {
             boolean ok=false;String error="Dosya kaydı iptal edildi.";
             if(result==RESULT_OK&&data!=null&&data.getData()!=null)try(OutputStream stream=getContentResolver().openOutputStream(data.getData(),"wt")){if(stream==null)throw new Exception("Dosya açılamadı.");stream.write(pendingJson.getBytes(StandardCharsets.UTF_8));ok=true;error="";}catch(Exception e){ok=false;error="Dosya kaydedilemedi: "+e.getMessage();}
             sendReply(pendingReply,pendingId,ok,error);pendingReply=null;pendingJson=null;pendingId=null;
+        }
+        if(code==SAVE_DOCX&&pendingReply!=null) {
+            boolean ok=false;String error="Word dosyası kaydı iptal edildi.";
+            if(result==RESULT_OK&&data!=null&&data.getData()!=null)try(OutputStream stream=getContentResolver().openOutputStream(data.getData(),"w")){if(stream==null)throw new Exception("Dosya açılamadı.");stream.write(pendingDocument);ok=true;error="";}catch(Exception e){ok=false;error="Word dosyası kaydedilemedi: "+e.getMessage();}
+            sendReply(pendingReply,pendingId,ok,error);pendingReply=null;pendingDocument=null;pendingDocumentName=null;pendingId=null;
         }
     }
     private void pauseWorkout(long at) {if(webView!=null)webView.evaluateJavascript("window.dispatchEvent(new CustomEvent('box:native-pause',{detail:{nowMs:"+at+"}}))",null);}

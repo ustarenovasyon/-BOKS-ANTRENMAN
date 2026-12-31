@@ -17,7 +17,7 @@ export default function Home() {
       <Link to="/settings" className="ring-icon-button" aria-label="Ayarlar"><Settings size={20}/></Link>
     </header>
     <section className="ring-hero" aria-label="RingPulse boks antrenmanı">
-      <div className="ring-hero-art"><span className="ring-hero-orbit"/><span className="ring-hero-silhouette">R</span></div>
+      <div className="ring-hero-art"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAwK9-DD7X6lZTEeHUCpYBP3IbU1elbff20V5Sfq5k78UmeKMGn9dDZM-U5vEQ0oNpL-W1flQOXycjoKJ4nJOxP-f47-_N3jR3RcGDStRKtSgAcSmxR0TCr31Z9Vg8BFu6B4KuhZRtBE2YHPT9T-k4jqWXwEydOTc8W7hYBXEu5wDjg8NUoB3R_C5OzFHkUxqoEe-ssAAw4CJDd3PGeE4922B07zfw6byAd8KzFxO5a0_C10g" alt="Ringde antrenman yapan boksör" loading="lazy"/><span className="ring-hero-orbit"/><span className="ring-hero-silhouette">R</span></div>
       <div className="ring-hero-shade"/>
     </section>
     {error&&<p role="alert" className="text-destructive">{error}</p>}

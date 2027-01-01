@@ -17,7 +17,7 @@ The following must not be redesigned, recolored, rearranged, or replaced without
 - Bottom navigation structure and appearance.
 - Home screen composition and RingPulse artwork.
 - Workout and program-preview screen styling.
-- Programs list, program cards, and collapsed/secondary action presentation.
+- Programs list structure and collapsed/secondary action presentation. Card artwork and card-surface styling may change only within the explicitly approved Programs-page scope.
 
 ## Change policy
 
@@ -32,6 +32,6 @@ The following must not be redesigned, recolored, rearranged, or replaced without
 
 This is a **visual design lock**, not a claim that the entire application release is QA-locked. On the baseline commit, independence verification, regression suite, lint, typecheck, and build passed; the browser/IndexedDB regression step failed in CI, so the full CI and gated Pages deployment were not green at the time this record was created. Resolve those failures separately without changing the locked visual baseline.
 
-## Reopening the lock
+## Approved scoped exception — Programs cards\n\nThe user explicitly approved a professional visual refinement limited to program cards on the Programs page. This permits card-local boxing/strength artwork, card composition, and card-local typography/surface styling. It does not permit changes to the Programs page shell, global theme/tokens, other pages, navigation, program data, generation, status semantics, or repository behavior. Existing local SVG artwork must be used so the page remains offline-first.\n\n## Reopening the lock
 
 Only an explicit user request to change the design may reopen this visual baseline. Record the approved scope before making visual changes.

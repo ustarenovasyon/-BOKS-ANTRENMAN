@@ -618,3 +618,7 @@ a {
   main button { min-height:42px; }
   @media(min-width:640px) { .ringpulse-page { gap:22px; } }
 }
+/* Project photography — committed with the RingPulse visual refresh. */
+.ringpulse-hero{background-image:linear-gradient(90deg,rgba(5,9,20,.94) 0%,rgba(5,9,20,.66) 52%,rgba(5,9,20,.2) 100%),url('./assets/hero.jpg');background-size:cover;background-position:center;}
+.ringpulse-program-art{background-image:linear-gradient(145deg,rgba(5,9,20,.35),rgba(5,9,20,.8)),url('./assets/gloves.jpg');background-size:cover;background-position:center;}
+.ringpulse-workout-banner{background-image:linear-gradient(90deg,rgba(5,9,20,.92),rgba(5,9,20,.46)),url('./assets/ring.jpg');background-size:cover;background-position:center;}

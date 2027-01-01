@@ -1,4 +1,8 @@
-# BOX ANTRENMAN — Güncel Proje Durumu
+# RingPulse — Güncel Proje Durumu
+
+## Son durum — PART 48
+
+Uygulamanın kullanıcıya görünen adı RingPulse olarak kilitlendi. Android launcher simgesi ve PWA simgesi koyu lacivert zemin, mavi/camgöbeği ışıklar ve beyaz vurgulu boks eldiveni kullanır. Android applicationId, yerel veri katmanı, antrenman üretimi ve mevcut UI tasarımı değiştirilmedi. Ayrıntı: `33_PART_48_RINGPULSE_BRANDING.md`.
 
 ## Son durum — PART 47
 

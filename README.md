@@ -1,6 +1,6 @@
-# BOX ANTRENMAN
+# RingPulse
 
-Tek kullanıcılı, Türkçe, offline-first boks ve kuvvet antrenman uygulaması. React + Vite kullanır; veri yalnız cihazdaki IndexedDB'de repository katmanı üzerinden tutulur. Hesap veya backend gerekmez.
+RingPulse, tek kullanıcılı, Türkçe, offline-first boks ve kuvvet antrenman uygulamasıdır. React + Vite kullanır; veri yalnız cihazdaki IndexedDB'de repository katmanı üzerinden tutulur. Hesap veya backend gerekmez.
 
 ## Kullanım
 
@@ -37,7 +37,7 @@ Tarayıcı testleri gerçek IndexedDB ve üretim motorunu kullanır. CI ve Pages
 
 ## Android APK
 
-Android7 ve üstü için bağımsız `com.ustarenovasyon.boxantrenman` uygulaması vardır. Uygulama dosyaları APK içine gömülür; ilk açılış dahil internet veya Chrome gerektirmez. Webdeki kayıtlarını aktarmak için web Ayarlar → JSON yedeğini indir; APK Ayarlar → JSON yedeği seç → doğrulanmış yedeği geri yükle adımlarını kullan. Uygulamayı kaldırmak yerel APK verilerini siler; önce JSON yedeği al.
+Android7 ve üstü için bağımsız `com.ustarenovasyon.boxantrenman` uygulaması vardır. Telefonda uygulama adı **RingPulse** ve mavi-beyaz boks eldiveni simgesi görünür. Uygulama dosyaları APK içine gömülür; ilk açılış dahil internet veya Chrome gerektirmez. Webdeki kayıtlarını aktarmak için web Ayarlar → JSON yedeğini indir; APK Ayarlar → JSON yedeği seç → doğrulanmış yedeği geri yükle adımlarını kullan. Uygulamayı kaldırmak yerel APK verilerini siler; önce JSON yedeği al.
 
 Derleme: Java17, Gradle8.9 ve AndroidSDK35/build-tools35.0.0 ile `npm ci`, `npm run build:android`, `gradle -p android assembleRelease`. Unsigned çıktıyı özel kalıcı anahtarla imzala. Gelecek güncellemeler aynı anahtar/applicationId ve daha yüksek versionCode kullanır. CI çevrimdışı API35 native UI testi uygular. Ayrıntı: [PART47](docs/32_PART_47_ANDROID.md).
 

@@ -1020,3 +1020,148 @@ a {
     display: none;
   }
 }
+
+
+/* PART 49 — same compact Programs-card composition in the light theme.
+   Theme-specific surface/contrast only; layout mirrors the dark-theme lock. */
+:root:not(.dark) .rp-program-list {
+  gap: 11px;
+}
+:root:not(.dark) .rp-program-card-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(104px, 34%);
+  grid-template-areas: "content artwork";
+  align-items: stretch;
+  min-height: 154px;
+  gap: 0;
+  border: 1px solid rgba(59, 130, 246, .18);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 92% 48%, rgba(37, 99, 235, .10), transparent 44%),
+    linear-gradient(145deg, #ffffff 0%, #f1f6ff 100%);
+  box-shadow: 0 12px 28px -21px rgba(15, 45, 90, .30), 0 0 22px -17px rgba(37, 99, 235, .24),
+    inset 0 1px rgba(255,255,255,.95);
+}
+:root:not(.dark) .rp-program-art {
+  grid-area: artwork;
+  width: 100%;
+  height: 100%;
+  min-height: 154px;
+  align-self: stretch;
+  overflow: hidden;
+  background: transparent;
+  filter: drop-shadow(-8px 0 13px rgba(35, 67, 115, .18));
+}
+:root:not(.dark) .rp-program-art img {
+  width: 100%;
+  height: 100%;
+  min-height: 154px;
+  object-fit: cover;
+  opacity: .78;
+}
+:root:not(.dark) .rp-program-art-shade {
+  background: linear-gradient(90deg, rgba(242, 247, 255, .98) 0%, rgba(242, 247, 255, .50) 34%, rgba(242, 247, 255, .06) 100%),
+    linear-gradient(0deg, rgba(19, 45, 83, .22), transparent 60%);
+}
+:root:not(.dark) .rp-program-art-label {
+  right: 7px;
+  bottom: 8px;
+  left: auto;
+  max-width: calc(100% - 14px);
+  padding: 4px 7px;
+  border-color: rgba(37, 99, 235, .20);
+  color: #17427d;
+  background: rgba(255,255,255,.82);
+  font-size: 7px;
+  letter-spacing: .07em;
+}
+:root:not(.dark) .rp-program-card-content {
+  grid-area: content;
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 4px 12px 13px;
+}
+:root:not(.dark) .rp-program-card-meta {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 5px;
+}
+:root:not(.dark) .rp-program-type,
+:root:not(.dark) .rp-program-status {
+  max-width: 100%;
+  padding: 4px 8px;
+  font-size: 9px;
+}
+:root:not(.dark) .rp-program-type {
+  border: 1px solid rgba(37, 99, 235, .20);
+  color: #1554a0;
+  background: rgba(219, 234, 254, .72);
+}
+:root:not(.dark) .rp-program-status {
+  border-color: rgba(100, 116, 139, .20);
+  color: #475569;
+  background: rgba(226, 232, 240, .72);
+}
+:root:not(.dark) .rp-program-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #14243b;
+  font-size: 19px;
+  line-height: 1.08;
+}
+:root:not(.dark) .rp-program-title a:hover { color: #075fc4; }
+:root:not(.dark) .rp-program-facts {
+  gap: 5px 9px;
+  color: #52647d;
+  font-size: 10px;
+}
+:root:not(.dark) .rp-program-fact-dot {
+  background: #1675df;
+  box-shadow: 0 0 8px rgba(22,117,223,.32);
+}
+:root:not(.dark) .rp-program-date { display: none; }
+:root:not(.dark) .rp-program-open {
+  min-height: 35px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+:root:not(.dark) .rp-program-open span { font-size: 14px; }
+:root:not(.dark) .rp-program-card-visual .rp-program-actions {
+  padding-top: 6px;
+  border-color: rgba(71, 105, 151, .15);
+}
+:root:not(.dark) .rp-program-card-visual .rp-program-actions summary {
+  min-height: 30px;
+  border-color: rgba(71, 105, 151, .18);
+  border-radius: 10px;
+  color: #536781;
+  background: rgba(231, 239, 250, .76);
+  font-size: 10px;
+}
+:root:not(.dark) .rp-program-card-visual .rp-program-actions[open] summary {
+  border-color: rgba(37, 99, 235, .36);
+  color: #17427d;
+}
+:root:not(.dark) .rp-program-card-visual .rp-program-actions > div {
+  padding-top: 8px;
+}
+@media (max-width: 360px) {
+  :root:not(.dark) .rp-program-card-visual {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    min-height: 148px;
+  }
+  :root:not(.dark) .rp-program-art,
+  :root:not(.dark) .rp-program-art img {
+    min-height: 148px;
+  }
+  :root:not(.dark) .rp-program-card-content {
+    gap: 6px;
+    padding: 10px 2px 10px 10px;
+  }
+  :root:not(.dark) .rp-program-title { font-size: 17px; }
+  :root:not(.dark) .rp-program-art-label { display: none; }
+}

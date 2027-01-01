@@ -11,8 +11,9 @@ permissions:
   pages: write
   id-token: write
 
+# One deployment lane only. Prevent competing Pages uploads.
 concurrency:
-  group: pages
+  group: github-pages
   cancel-in-progress: true
 
 jobs:

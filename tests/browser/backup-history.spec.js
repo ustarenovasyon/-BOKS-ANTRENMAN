@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {createApprovedProgram} from './helpers';
 
 test('history feedback and backup/reset/restore use real records; corrupt imports preserve data',async({page})=>{
- await page.goto('/');await expect(page.getByText('İlk antrenman programını oluştur.')).toBeVisible();
+ await page.goto('/');await expect(page.getByText('İlk programını oluşturmaya hazır mısın?')).toBeVisible();
  const dayId=await createApprovedProgram(page);await page.goto(`/workout?day=${dayId}`);
  await page.getByRole('button',{name:'Antrenmanı sonlandır',exact:true}).click();await page.getByRole('button',{name:'Sonlandır ve kaydet'}).click();await expect(page.getByText('Sonucun kaydedildi.')).toBeVisible();
  await page.goto('/history');await expect(page.getByRole('heading',{name:'Antrenman 1',exact:true})).toBeVisible();
@@ -25,7 +25,7 @@ test('history feedback and backup/reset/restore use real records; corrupt import
 });
 
 test('IndexedDB v1 migration preserves existing settings and adds v2 indexes',async({page})=>{
- await page.goto('/');await expect(page.getByText('İlk antrenman programını oluştur.')).toBeVisible();
+ await page.goto('/');await expect(page.getByText('İlk programını oluşturmaya hazır mısın?')).toBeVisible();
  // A separate named DB verifies the actual browser migration functions without clearing user stores.
  const result=await page.evaluate(async()=>{
   const {migrations}=await import('/src/lib/localData/migrations/index.js');
@@ -40,13 +40,13 @@ test('IndexedDB v1 migration preserves existing settings and adds v2 indexes',as
 
 test('production build reloads and navigates offline after cache install',async({page,context})=>{
  const base='http://127.0.0.1:4174'+(process.env.GITHUB_ACTIONS?'/-BOKS-ANTRENMAN/':'/');
- await page.goto(base);await expect(page.getByText('İlk antrenman programını oluştur.')).toBeVisible();
+ await page.goto(base);await expect(page.getByText('İlk programını oluşturmaya hazır mısın?')).toBeVisible();
  const manifest=await page.evaluate(async()=>{const url=document.querySelector('link[rel=manifest]').href;const manifest=await (await fetch(url)).json();return {url,manifest,start:new URL(manifest.start_url,url).href,scope:new URL(manifest.scope,url).href};});
  expect(manifest.url).toBe(base+'manifest.json');expect(manifest.start).toBe(base);expect(manifest.scope).toBe(base);expect(manifest.manifest.display).toBe('standalone');
  for(const size of [192,512]){const icon=manifest.manifest.icons.find(i=>i.sizes===`${size}x${size}`);expect(icon).toBeTruthy();const image=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},new URL(icon.src,manifest.url).href);expect(image).toEqual({width:size,height:size});}
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
- await context.setOffline(true);await page.reload();await expect(page.getByText('İlk antrenman programını oluştur.')).toBeVisible();
+ await context.setOffline(true);await page.reload();await expect(page.getByText('İlk programını oluşturmaya hazır mısın?')).toBeVisible();
  await page.getByRole('link',{name:'Yeni program oluştur'}).click();await expect(page.getByText('Program Türü',{exact:true})).toBeVisible();
  await context.setOffline(false);
 });

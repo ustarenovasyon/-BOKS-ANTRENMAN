@@ -19,6 +19,7 @@ Yalnız kullanıcıya görünen marka adı ve launcher/PWA simgesi değiştirild
 - `index.html`
 - `public/manifest.json`
 - `public/icons/ringpulse-icon.svg`
+- `public/icons/ringpulse-icon-192.svg`
 - `android/app/src/main/AndroidManifest.xml`
 - `android/app/src/main/res/mipmap/ic_launcher.xml`
 - `android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml`

@@ -601,3 +601,21 @@ a {
   .ringpulse-timer-card.is-rest { border-color:rgba(245,158,11,.5); }
   @media(max-width:360px){.ringpulse-hero-copy{padding:18px}.ringpulse-hero h2{font-size:28px}.ringpulse-program-art{min-height:96px}}
 }
+/* Shared treatment for create, preview, history and settings screens. */
+@layer components {
+  .ringpulse-workout-banner { background:radial-gradient(ellipse at 80% 40%,rgba(25,112,235,.58),transparent 35%),linear-gradient(120deg,#050b18,#0b2851 65%,#0753a6); }
+  .ringpulse-workout-watermark { position:absolute;right:15px;bottom:-8px;color:rgba(255,255,255,.12);font-family:var(--font-heading);font-size:56px;font-style:italic;font-weight:900;pointer-events:none; }
+  .ringpulse-timer-digits { font-family:var(--font-mono);font-weight:800;letter-spacing:-.07em; }
+  main > div > form, main > div > section, main > div > article { scroll-margin-top:18px; }
+  main label { line-height:1.45; }
+  main input:not([type=checkbox]):not([type=radio]):not([type=file]),main select,main textarea { border-radius:14px; }
+  main details { overflow:hidden;border:1px solid hsl(var(--border));border-radius:16px;background:hsl(var(--card)); }
+  main details>summary { padding:12px 14px; }
+  main details>div { padding:0 14px 14px; }
+  main [role=alert] { padding:11px 13px;border:1px solid hsl(var(--destructive)/.28);background:hsl(var(--destructive)/.06); }
+  main progress { border-radius:99px; }
+  main .bg-muted\\/30 { background:hsl(var(--muted)); }
+  main .rounded-xl.border,main .rounded-2xl.border,main .rounded-lg.border { box-shadow:var(--surface-shadow); }
+  main button { min-height:42px; }
+  @media(min-width:640px) { .ringpulse-page { gap:22px; } }
+}

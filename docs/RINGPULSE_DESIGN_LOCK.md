@@ -35,3 +35,8 @@ This is a **visual design lock**, not a claim that the entire application releas
 ## Approved scoped exception — Programs cards\n\nThe user explicitly approved a professional visual refinement limited to program cards on the Programs page. This permits card-local boxing/strength artwork, card composition, and card-local typography/surface styling. It does not permit changes to the Programs page shell, global theme/tokens, other pages, navigation, program data, generation, status semantics, or repository behavior. Existing local SVG artwork must be used so the page remains offline-first. A follow-up layout repair may adjust only Programs card/list layout and card-local artwork selectors to prevent overlap and overflow; all other locked visual and behavioral scope remains unchanged.\n\n## Reopening the lock
 
 Only an explicit user request to change the design may reopen this visual baseline. Record the approved scope before making visual changes.
+
+
+## Approved compact Programs card refinement — 2027-01-01
+
+The user clarified the Programs-card exception: cards must be compact rather than oversized; boxing/strength artwork should sit inset on the right as a subdued, shadowed/glowing background element; text, metadata and actions must remain in a clean non-overlapping content column. Keep the change strictly scoped to Programs card CSS. Do not alter page shell, other screens, navigation, data, program actions or application behavior.

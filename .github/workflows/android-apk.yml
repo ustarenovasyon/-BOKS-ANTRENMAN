@@ -1,4 +1,4 @@
-name: Android APK
+name: RingPulse Android APK
 on:
   push:
     branches: [main, codex/android-apk]
@@ -41,22 +41,22 @@ jobs:
           set -euo pipefail
           mkdir -p android-delivery
           APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
-          KEYSTORE="$RUNNER_TEMP/box-antrenman-one-time.jks"
+          KEYSTORE="$RUNNER_TEMP/ringpulse-one-time.jks"
           STORE_PASS="$(openssl rand -hex 24)"
           KEY_PASS="$(openssl rand -hex 24)"
-          keytool -genkeypair -v -storetype JKS -keystore "$KEYSTORE" -storepass "$STORE_PASS" -keypass "$KEY_PASS" -alias box-antrenman -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Box Antrenman Temporary Install,O=Local Build,C=TR"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$KEYSTORE" --ks-type JKS --ks-key-alias box-antrenman --ks-pass "pass:$STORE_PASS" --key-pass "pass:$KEY_PASS" --out android-delivery/BOX-ANTRENMAN-1.0.0.apk "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose android-delivery/BOX-ANTRENMAN-1.0.0.apk
-          sha256sum android-delivery/BOX-ANTRENMAN-1.0.0.apk > android-delivery/SHA256SUMS
+          keytool -genkeypair -v -storetype JKS -keystore "$KEYSTORE" -storepass "$STORE_PASS" -keypass "$KEY_PASS" -alias ringpulse -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=RingPulse Temporary Install,O=Local Build,C=TR"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$KEYSTORE" --ks-type JKS --ks-key-alias ringpulse --ks-pass "pass:$STORE_PASS" --key-pass "pass:$KEY_PASS" --out android-delivery/RINGPULSE-1.0.0.apk "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose android-delivery/RINGPULSE-1.0.0.apk
+          sha256sum android-delivery/RINGPULSE-1.0.0.apk > android-delivery/SHA256SUMS
           echo "APK_SIGNING=one-time-temporary-key; future updates may require uninstall/reinstall" > android-delivery/INSTALL-NOTE.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: box-android-signed-apk
+          name: ringpulse-android-signed-apk
           path: android-delivery/
           retention-days: 30
       - name: Enable emulator acceleration
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm", ' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Native offline and backup tests

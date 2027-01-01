@@ -683,3 +683,13 @@ a {
 .rp-empty-card .rp-primary-action { width:100%; }
 .rp-loading { color:#94a3b8; font-size:12px; }
 @media(max-width:360px) { .rp-quick-actions { gap:5px; } .rp-quick-actions a { font-size:9px; } .rp-home-hero .ringpulse-hero-copy { max-width:88%; } }
+
+/* Programs page: keep secondary controls compact and out of the card's main action. */
+.rp-program-card { position:relative; display:flex; flex-direction:column; gap:12px; }
+.rp-program-card h2 a { color:inherit; text-decoration:none; }
+.rp-program-card h2 a:hover { color:#7aacff; }
+.rp-program-actions { border-top:1px solid rgba(96,135,190,.18); padding-top:10px; }
+.rp-program-actions summary { display:flex; min-height:40px; align-items:center; justify-content:center; cursor:pointer; list-style:none; border:1px solid rgba(96,135,190,.22); border-radius:12px; color:#9db4d1; background:rgba(18,31,52,.58); font-size:12px; }
+.rp-program-actions summary::-webkit-details-marker { display:none; }
+.rp-program-actions[open] summary { color:#dbeafe; border-color:rgba(10,132,255,.48); }
+.rp-program-actions > div { animation:ringpulse-surface-enter .16s ease-out; }

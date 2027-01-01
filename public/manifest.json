@@ -11,8 +11,14 @@
   "scope": "./",
   "icons": [
     {
+      "src": "icons/ringpulse-icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
       "src": "icons/ringpulse-icon.svg",
-      "sizes": "any",
+      "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }

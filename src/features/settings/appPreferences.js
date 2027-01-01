@@ -3,7 +3,7 @@ import {settingsRepository} from '@/lib/localData/settingsRepository';
 export const DEFAULT_APP_PREFERENCES = Object.freeze({
   sound: false,
   vibration: false,
-  theme: 'light',
+  theme: 'dark',
 });
 
 export async function loadAppPreferences() {

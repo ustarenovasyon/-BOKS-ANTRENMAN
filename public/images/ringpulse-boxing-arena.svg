@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<title id="title">RingPulse boxing arena illustration</title><desc id="desc">Neon blue boxing ring and a boxer silhouette training under arena lights.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071326"/><stop offset=".55" stop-color="#0b2850"/><stop offset="1" stop-color="#030812"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#087dff" stop-opacity=".48"/><stop offset="1" stop-color="#087dff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#60b5ff"/><stop offset=".5" stop-color="#087dff"/><stop offset="1" stop-color="#003d92"/></linearGradient>
+ <linearGradient id="body" x2=".8" y2="1"><stop stop-color="#d6eaff"/><stop offset=".25" stop-color="#527ca8"/><stop offset="1" stop-color="#101d31"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="560" fill="url(#bg)"/>
+<ellipse cx="690" cy="310" rx="470" ry="260" fill="url(#glow)"/>
+<g opacity=".7" stroke="#138bff" fill="none"><path d="M0 330H1200M0 385H1200M0 440H1200" stroke-width="5"/><path d="M70 0L230 560M1120 0L960 560" stroke-width="3" opacity=".45"/></g>
+<g fill="#75c7ff" opacity=".8"><circle cx="140" cy="76" r="7"/><circle cx="1030" cy="88" r="5"/><circle cx="930" cy="42" r="4"/><circle cx="270" cy="145" r="3"/></g>
+<ellipse cx="660" cy="500" rx="330" ry="42" fill="#001020" opacity=".85"/>
+<g transform="translate(360 40)">
+ <path d="M315 94c-38-16-73 6-79 46l-5 39c-2 22 10 39 31 45l53-4c29-12 39-35 31-65l-9-38c-4-11-11-18-22-23z" fill="#111b2b" stroke="#9acfff" stroke-width="5"/>
+ <path d="M265 105c23-31 69-34 91-3l-3 30-34-12-48 12z" fill="#030912"/>
+ <path d="M252 210c-58 13-94 52-113 111l-34 118 80 30 58-106 27 108 144 0 12-132c6-70-35-112-93-129z" fill="url(#body)" stroke="#7dbdff" stroke-width="5"/>
+ <path d="M257 236c-47 7-84 39-107 78l-65 17-55-72c-13-17-39-14-48 5-6 13-1 27 9 39l75 88c17 20 43 23 64 10l85-53z" fill="url(#body)" stroke="#80c3ff" stroke-width="5"/>
+ <path d="M70 250c-27-21-62-14-72 15-8 24 4 50 29 58l42 12c27 8 50-7 56-32 5-23-12-42-55-53z" fill="url(#blue)" stroke="#9bd4ff" stroke-width="6"/>
+ <path d="M380 239c35-4 65 14 81 43l58 83c13 18 7 42-12 53-17 10-38 5-51-11l-68-82-54 89-79-34 70-114c14-22 31-34 55-27z" fill="url(#body)" stroke="#80c3ff" stroke-width="5"/>
+ <path d="M486 350c20-21 52-20 69 0l28 34c18 22 11 52-13 65-20 11-44 4-57-14l-30-40c-10-14-9-31 3-45z" fill="url(#blue)" stroke="#9bd4ff" stroke-width="6"/>
+ <path d="M205 412l-42 92 92 0 44-94M358 413l25 91 92 0-39-103" fill="#0a1728" stroke="#4f8ec9" stroke-width="5"/>
+</g>
+<g fill="none" stroke="#2c9dff" opacity=".55"><path d="M30 510H1170" stroke-width="2"/><path d="M0 40L1200 40" stroke-width="1" opacity=".3"/></g>
+<rect width="1200" height="560" fill="url(#bg)" opacity=".10"/>
+</svg>

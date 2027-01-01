@@ -3,7 +3,7 @@ name: Deploy RingPulse web preview
 on:
   push:
     branches:
-      - design/ringpulse-t-redesign
+      - main
   workflow_dispatch:
 
 permissions:

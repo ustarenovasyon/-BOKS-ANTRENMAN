@@ -40,3 +40,8 @@ Only an explicit user request to change the design may reopen this visual baseli
 ## Approved compact Programs card refinement — 2027-01-01
 
 The user clarified the Programs-card exception: cards must be compact rather than oversized; boxing/strength artwork should sit inset on the right as a subdued, shadowed/glowing background element; text, metadata and actions must remain in a clean non-overlapping content column. Keep the change strictly scoped to Programs card CSS. Do not alter page shell, other screens, navigation, data, program actions or application behavior.
+
+
+## Approved light-theme parity refinement — 2027-01-01
+
+The user reported that the approved compact Programs-card layout was applied only in dark mode. PART 49 applies the same compact horizontal composition, inset artwork, metadata hierarchy, and responsive sizing in the light theme, with light-specific surface and contrast colors. Scope remains limited to Programs card CSS; no application behavior, data, navigation, or other screens change.

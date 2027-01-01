@@ -61,17 +61,17 @@ export default function Workout() {
   const strengthPhase=current.block?currentStrengthPhase(current.block,progress.positionMs-current.startMs):null;
   return <div className="space-y-5">
     <PageHeader title={`Antrenman ${day.trainingOrdinal}`} description={formatCivilDate(day.plannedDate)}/>
-    <p className="text-sm font-medium break-words">{programTitle(context.program)}</p>
+    <div className="ringpulse-workout-banner"><span className="ringpulse-kicker">SESSION IN PROGRESS</span><h2 className="relative z-10 mt-2 text-xl font-bold break-words">{programTitle(context.program)}</h2><p className="relative z-10 mt-1 text-xs text-slate-200">{formatCivilDate(day.plannedDate)}</p><span className="ringpulse-workout-watermark">FIGHT</span></div>
     {context.version.settingsSnapshot.boxingStance&&<p className="text-sm">Duruş: {LABELS.boxingStance[context.version.settingsSnapshot.boxingStance]}</p>}
     {!context.program.deletedAt&&<Link className="block text-sm underline" to={`/program-create?edit=${context.program.id}`}>Programı düzenle</Link>}
     {context.program.currentVersionId!==context.version.id&&<p className="text-sm text-muted-foreground">Bu sonuç önceki program düzenine aittir; o antrenmanın özgün duruşu ve içeriği gösteriliyor.</p>}
     {day.trainingCycleSnapshot&&<p className="rounded-lg bg-muted p-3 text-sm">{TRAINING_OBJECTIVE_INSTRUCTIONS[day.trainingCycleSnapshot.objective]}</p>}
     {error&&<p role="alert" className="rounded-lg border border-destructive p-3 text-sm text-destructive">{error} <button className="underline" onClick={()=>window.location.reload()}>Yeniden aç</button></p>}
-    <div className="rounded-2xl border bg-muted/30 p-5 text-center space-y-2">
+    <div className={`ringpulse-timer-card space-y-3 text-center ${current.block&&['boxing_rest','mode_transition'].includes(current.block.type)?'is-rest':'is-active'}`}>
       <p className="text-sm font-medium">{WORKOUT_STATUS_LABELS[progress.status]}</p>
       <p className="text-xs text-muted-foreground">Blok {Math.min(current.index+1,blocks.length)} / {blocks.length}{current.block?` · ${BLOCK_TYPE_LABELS[current.block.type]}`:''}</p>
       {strengthPhase&&<p className="font-medium">{strengthPhase.label}</p>}
-      <p className="tabular-nums text-6xl font-semibold tracking-tight" aria-label="Kalan süre">{formatSeconds(Math.ceil((strengthPhase?.remainingMs??current.remainingMs)/1000))}</p>
+      <p className="ringpulse-timer-digits tabular-nums text-6xl font-semibold tracking-tight" aria-label="Kalan süre">{formatSeconds(Math.ceil((strengthPhase?.remainingMs??current.remainingMs)/1000))}</p>
       <progress className="w-full accent-foreground" value={progress.positionMs} max={progress.totalMs} aria-label="Antrenman ilerlemesi"/>
       <p className="text-xs text-muted-foreground">Yapılan {formatSeconds(progress.actualMs/1000)} · Planlanan {formatSeconds(progress.totalMs/1000)}</p>
     </div>

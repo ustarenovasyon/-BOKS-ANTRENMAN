@@ -894,3 +894,129 @@ a {
   .rp-program-card-meta { gap: 6px; }
   .rp-program-type,.rp-program-status { padding: 5px 8px; font-size: 9px; }
 }
+
+
+/* PART 48 — compact Programs cards with inset arena artwork.
+   Scoped to Programs cards only; preserves the locked RingPulse shell. */
+.dark .rp-program-list {
+  gap: 11px;
+}
+.dark .rp-program-card-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(104px, 34%);
+  grid-template-areas: "content artwork";
+  align-items: stretch;
+  min-height: 154px;
+  gap: 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 92% 48%, rgba(0, 102, 214, .16), transparent 42%),
+    linear-gradient(145deg, #111d32 0%, #0a1322 100%);
+  box-shadow: 0 12px 28px -21px rgba(0, 0, 0, .95), 0 0 22px -17px rgba(10, 132, 255, .5),
+    inset 0 1px rgba(255,255,255,.045);
+}
+.dark .rp-program-art {
+  grid-area: artwork;
+  width: 100%;
+  height: 100%;
+  min-height: 154px;
+  align-self: stretch;
+  overflow: hidden;
+  background: transparent;
+  filter: drop-shadow(-8px 0 13px rgba(0, 0, 0, .34));
+}
+.dark .rp-program-art img {
+  width: 100%;
+  height: 100%;
+  min-height: 154px;
+  object-fit: cover;
+  opacity: .88;
+}
+.dark .rp-program-art-shade {
+  background: linear-gradient(90deg, rgba(8, 16, 30, .96) 0%, rgba(8, 16, 30, .42) 34%, rgba(8, 16, 30, .08) 100%),
+    linear-gradient(0deg, rgba(3, 9, 20, .62), transparent 60%);
+}
+.dark .rp-program-art-label {
+  right: 7px;
+  bottom: 8px;
+  left: auto;
+  max-width: calc(100% - 14px);
+  padding: 4px 7px;
+  border-color: rgba(125,185,255,.24);
+  background: rgba(4,15,31,.72);
+  font-size: 7px;
+  letter-spacing: .07em;
+}
+.dark .rp-program-card-content {
+  grid-area: content;
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 4px 12px 13px;
+}
+.dark .rp-program-card-meta {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 5px;
+}
+.dark .rp-program-type,
+.dark .rp-program-status {
+  max-width: 100%;
+  padding: 4px 8px;
+  font-size: 9px;
+}
+.dark .rp-program-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 19px;
+  line-height: 1.08;
+}
+.dark .rp-program-facts {
+  gap: 5px 9px;
+  font-size: 10px;
+}
+.dark .rp-program-date {
+  display: none;
+}
+.dark .rp-program-open {
+  min-height: 35px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+.dark .rp-program-open span {
+  font-size: 14px;
+}
+.dark .rp-program-card-visual .rp-program-actions {
+  padding-top: 6px;
+}
+.dark .rp-program-card-visual .rp-program-actions summary {
+  min-height: 30px;
+  border-radius: 10px;
+  font-size: 10px;
+}
+.dark .rp-program-card-visual .rp-program-actions > div {
+  padding-top: 8px;
+}
+@media (max-width: 360px) {
+  .dark .rp-program-card-visual {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    min-height: 148px;
+  }
+  .dark .rp-program-art,
+  .dark .rp-program-art img {
+    min-height: 148px;
+  }
+  .dark .rp-program-card-content {
+    gap: 6px;
+    padding: 10px 2px 10px 10px;
+  }
+  .dark .rp-program-title {
+    font-size: 17px;
+  }
+  .dark .rp-program-art-label {
+    display: none;
+  }
+}

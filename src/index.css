@@ -855,3 +855,8 @@ a {
   .rp-program-card-content { padding:13px; }
   .rp-program-title { font-size:17px; }
 }
+
+/* The artwork modifiers are applied to the image elements themselves. */
+.rp-program-art img.rp-program-art-boxing { object-position:65% center; }
+.rp-program-art img.rp-program-art-strength { object-position:center; }
+.rp-program-art-boxing:not(.rp-program-art-combined) img { object-position:center 42%; }

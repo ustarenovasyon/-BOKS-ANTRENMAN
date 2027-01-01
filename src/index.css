@@ -614,7 +614,6 @@ a {
   main details>div { padding:0 14px 14px; }
   main [role=alert] { padding:11px 13px;border:1px solid hsl(var(--destructive)/.28);background:hsl(var(--destructive)/.06); }
   main progress { border-radius:99px; }
-  main .bg-muted\\/30 { background:hsl(var(--muted)); }
   main .rounded-xl.border,main .rounded-2xl.border,main .rounded-lg.border { box-shadow:var(--surface-shadow); }
   main button { min-height:42px; }
   @media(min-width:640px) { .ringpulse-page { gap:22px; } }

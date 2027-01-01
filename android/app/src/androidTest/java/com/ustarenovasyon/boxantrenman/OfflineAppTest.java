@@ -43,7 +43,7 @@ public class OfflineAppTest {
     }
     @Test public void offlineProgramTimerNativeBackupAndRestore() throws Exception {
         contains("İlk programını oluşturmaya hazır mısın?");assertEquals("true",js("typeof window.BoxAndroid.postMessage==='function'"));
-        nativeClick("a","Yeni program oluştur");click("button","Sadece Boks");contains("Program Süresi");click("button","1 Ay");click("button","1");click("button","Pazartesi");click("button","Başlangıç");click("button","Sol Gard (Orthodox)");click("button","Program Oluştur");contains("Program Önizleme");click("button","Programı Gözden Geçir");click("button","Onayla ve Programı Başlat");click("button","Onayla ve Başlat");contains("Aktif");
+        nativeClick("a","Program oluştur");click("button","Sadece Boks");contains("Program Süresi");click("button","1 Ay");click("button","1");click("button","Pazartesi");click("button","Başlangıç");click("button","Sol Gard (Orthodox)");click("button","Program Oluştur");contains("Program Önizleme");click("button","Programı Gözden Geçir");click("button","Onayla ve Programı Başlat");click("button","Onayla ve Başlat");contains("Aktif");
         nativeClick("a","Ana Sayfa");nativeClick("a","Antrenmana git");click("button","Antrenmanı başlat");contains("Çalışıyor");SystemClock.sleep(2300);
         String position="document.querySelector('progress[aria-label=\"Antrenman ilerlemesi\"]').value";double beforeBackground=Double.parseDouble(js(position));
         activity.getScenario().moveToState(Lifecycle.State.CREATED);SystemClock.sleep(1200);activity.getScenario().moveToState(Lifecycle.State.RESUMED);contains("Duraklatıldı");

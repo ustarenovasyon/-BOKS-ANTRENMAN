@@ -47,6 +47,6 @@ test('production build reloads and navigates offline after cache install',async(
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
  await context.setOffline(true);await page.reload();await expect(page.getByText('İlk programını oluşturmaya hazır mısın?')).toBeVisible();
- await page.getByRole('link',{name:'Yeni program oluştur'}).click();await expect(page.getByText('Program Türü',{exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'Program oluştur',exact:true}).click();await expect(page.getByText('Program Türü',{exact:true})).toBeVisible();
  await context.setOffline(false);
 });

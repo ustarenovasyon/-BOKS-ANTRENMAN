@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - ui/ringpulse-visual-refresh
   workflow_dispatch:
 
 permissions:

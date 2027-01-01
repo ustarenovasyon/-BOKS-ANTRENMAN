@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {Link,useSearchParams} from 'react-router-dom';
 import PageHeader from '@/components/PageHeader';
+import RingPulseHero from '@/components/RingPulseHero';
 import EmptyState from '@/components/EmptyState';
 import {Button} from '@/components/ui/button';
 import WorkoutBlockPreview from '@/features/programPreview/components/WorkoutBlockPreview';
@@ -60,7 +61,7 @@ export default function Workout() {
   const terminal=TERMINAL_WORKOUT_STATUSES.some(status=>status===progress.status);
   const strengthPhase=current.block?currentStrengthPhase(current.block,progress.positionMs-current.startMs):null;
   return <div className="space-y-5">
-    <PageHeader title={`Antrenman ${day.trainingOrdinal}`} description={formatCivilDate(day.plannedDate)}/>
+    <PageHeader title={`Antrenman ${day.trainingOrdinal}`} description={formatCivilDate(day.plannedDate)}/><RingPulseHero compact eyebrow="ROUND BY ROUND" title="RİNGE HAZIR OL" description="Tekniğine odaklan. Temponu koru."/>
     <p className="text-sm font-medium break-words">{programTitle(context.program)}</p>
     {context.version.settingsSnapshot.boxingStance&&<p className="text-sm">Duruş: {LABELS.boxingStance[context.version.settingsSnapshot.boxingStance]}</p>}
     {!context.program.deletedAt&&<Link className="block text-sm underline" to={`/program-create?edit=${context.program.id}`}>Programı düzenle</Link>}
